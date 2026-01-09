@@ -19,6 +19,19 @@ int built_in(char **command){
         printf("%s\n", getcwd(NULL, 0));
         return 1;
     }
+        if (strcmp(command[0], "history") == 0) {
+            int i = 1;
+            while (1) {
+                char *cmd =  get_command(i);
+                if (cmd == NULL){
+                    break;
+                }
+                printf("%s\n", cmd);
+                i++;
+            }
+        
+        return 1;
+    }
     if (strcmp(command[0], "help") == 0) {
         printf("Unix Shell - A simple shell implementation\n");
         printf("Supported built-in commands:\n");
